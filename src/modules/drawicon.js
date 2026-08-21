@@ -278,15 +278,22 @@ export const BatteryDrawIcon = GObject.registerClass(
         style
       );
 
-      setContextColor(cr, style.fColor);
-      cr.setOperator(Cairo.Operator.DEST_OUT);
-      cr.setLineCap(CAIRO_LINE_CAP_ROUND);
-      const outlineWidth = plumpInnerContentPath(cr, style);
-      cr.setLineWidth(outlineWidth);
+      if (style.content === 'bolt') {
+        setContextColor(cr, style.fColor);
+        cr.setOperator(Cairo.Operator.DEST_OUT);
+        cr.setLineCap(CAIRO_LINE_CAP_ROUND);
+        const outlineWidth = plumpInnerContentPath(cr, style);
+        cr.setLineWidth(outlineWidth);
 
-      cr.strokePreserve();
-      cr.setOperator(Cairo.Operator.OVER);
-      cr.fill();
+        cr.strokePreserve();
+        cr.setOperator(Cairo.Operator.OVER);
+        cr.fill();
+      } else if (style.content) {
+        setContextColor(cr, getWhiteColor());
+        cr.setOperator(Cairo.Operator.DEST_OUT);
+        innerContentPath(cr, style);
+        cr.fill();
+      }
     }
 
     _plain(cr, style) {
